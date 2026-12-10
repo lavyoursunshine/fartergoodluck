@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bank Soal FaruFarter — Farmakologi & Terapi Veteriner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<div class="bg-blobs" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="#" data-nav="home">
+    <span class="brand-mark">✿</span>
+    <span class="brand-text">
+      <strong>Bank Soal FaruFarter</strong>
+      <small>Farmakologi &amp; Terapi Veteriner</small>
+    </span>
+  </a>
+  <nav class="topnav">
+    <button class="navlink is-active" data-nav="home">Beranda</button>
+    <button class="navlink" data-nav="analysis">Analisis &amp; Prediksi</button>
+    <button class="navlink" data-nav="material">Rangkuman Materi</button>
+    <button class="navlink nav-bookmark" data-nav="bookmark">Bookmark <span class="nav-count hidden" id="bookmarkNavCount">0</span></button>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- ================= HOME ================= -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">UAS Farmakologi &amp; Terapi · 2021–2026</span>
+        <h1>Belajar dari soal,<br><em>pahami</em> materinya.</h1>
+        <p class="lede">Kumpulan soal UAS FaruFarter lima tahun terakhir, dilengkapi pembahasan tiap opsi yang ditautkan ke materi kuliah — plus 100 soal tambahan hasil analisis pola soal untuk persiapan tahun ini.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="heroStart">Mulai Paket Prediksi 2026</button>
+          <button class="btn btn-ghost" data-nav="analysis">Lihat analisis soal</button>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-card">
+          <span class="art-chip">Sumber Utama</span>
+          <strong>250 soal asli</strong>
+          <span>2021 · 2022 · 2023 · 2024 · 2025</span>
+        </div>
+        <div class="art-card alt">
+          <span class="art-chip lavender">Sumber Tambahan</span>
+          <strong>100 soal prediksi</strong>
+          <span>Setara &amp; siap dipakai</span>
+        </div>
+        <div class="art-badge">✿</div>
+      </div>
+    </div>
+
+    <div class="resume-banner hidden" id="resumeBanner">
+      <div>
+        <strong>Ada sesi yang belum selesai.</strong>
+        <span id="resumeText"></span>
+      </div>
+      <div class="resume-actions">
+        <button class="btn btn-small btn-primary" id="resumeBtn">Lanjutkan</button>
+        <button class="btn btn-small btn-ghost" id="discardBtn">Hapus</button>
+      </div>
+    </div>
+
+    <div class="mode-panel">
+      <div class="mode-copy">
+        <h2>Pilih cara belajarmu</h2>
+        <p>Mode latihan cocok untuk memahami materi. Mode ujian melatih ritme dan ketahanan seperti ujian sungguhan.</p>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Pilih mode pengerjaan">
+        <button class="mode-btn is-active" data-mode="latihan">
+          <strong>Mode Latihan</strong>
+          <span>Cek jawaban &amp; pembahasan langsung</span>
+        </button>
+        <button class="mode-btn" data-mode="ujian">
+          <strong>Mode Ujian</strong>
+          <span>Kerjakan semua, hasil di akhir</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Bank soal per tahun</h2>
+        <p>Pilih tahun yang ingin dikerjakan. Semua soal asli memakai sumber utama.</p>
+      </div>
+      <div class="filter-chips" id="yearFilter">
+        <button class="chip is-active" data-filter="all">Semua</button>
+        <button class="chip" data-filter="2021">2021</button>
+        <button class="chip" data-filter="2022">2022</button>
+        <button class="chip" data-filter="2023">2023</button>
+        <button class="chip" data-filter="2024">2024</button>
+        <button class="chip" data-filter="2025">2025</button>
+        <button class="chip" data-filter="tambahan">Tambahan</button>
+      </div>
+    </div>
+
+    <div class="sets-grid" id="setsGrid"></div>
+
+    <div class="section-head mixed-head">
+      <div>
+        <h2>Paket campuran</h2>
+        <p>Latihan lintas tahun untuk menguji pemahaman yang lebih menyeluruh.</p>
+      </div>
+    </div>
+    <div class="mixed-grid" id="mixedGrid"></div>
+  </section>
+
+  <!-- ================= ANALYSIS ================= -->
+  <section class="view hidden" id="view-analysis">
+    <div class="page-head">
+      <span class="eyebrow">Analisis pola soal</span>
+      <h1>Apa yang paling sering keluar?</h1>
+      <p class="lede">Rekap topik dari 250 soal asli 2021–2025, lalu perkiraan tipe soal yang berpeluang muncul pada UAS tahun ini. Dipakai sebagai dasar penyusunan 100 soal tambahan.</p>
+    </div>
+
+    <div class="analysis-grid" id="analysisStats"></div>
+
+    <div class="card pad">
+      <div class="card-head">
+        <h2>Sebaran topik per tahun</h2>
+        <p>Angka menunjukkan jumlah soal. Warna makin pekat = porsi makin besar.</p>
+      </div>
+      <div class="table-wrap" id="topicMatrix"></div>
+    </div>
+
+    <div class="card pad">
+      <div class="card-head">
+        <h2>Pola &amp; karakter tiap tahun</h2>
+      </div>
+      <ul class="pattern-list" id="patternList"></ul>
+    </div>
+
+    <div class="card pad">
+      <div class="card-head">
+        <h2>Prediksi topik UAS 2026</h2>
+        <p>Disusun dari frekuensi topik, pengulangan soal antar tahun, dan penekanan materi merged.</p>
+      </div>
+      <div class="prediction-grid" id="predictionGrid"></div>
+      <p class="fineprint">Prediksi ini bukan bocoran. Gunanya untuk memprioritaskan belajar, bukan menggantikan pemahaman menyeluruh terhadap materi.</p>
+    </div>
+
+    <div class="card pad">
+      <div class="card-head">
+        <h2>Tip mengerjakan soal FaruFarter</h2>
+      </div>
+      <ol class="tips-list">
+        <li><strong>Kenali kata kunci negatif.</strong> Soal “KECUALI / BUKAN / TIDAK benar” sering menjebak. Lingkari dulu kata itu di kepala sebelum membaca opsi.</li>
+        <li><strong>Bedakan “mekanisme” dan “efek”.</strong> Banyak opsi benar secara fakta tetapi tidak menjawab pertanyaan. Contoh: loop diuretic menghambat Na-K-Cl (mekanisme) vs menyebabkan diuresis (efek).</li>
+        <li><strong>Hafalkan pasangan obat–golongan–tempat kerja.</strong> Diuretika, antiaritmia, dan antasida paling sering diuji dalam bentuk pasangan ini.</li>
+        <li><strong>Kerjakan soal hitung paling akhir.</strong> Soal furosemide CRI membutuhkan ketelitian satuan (mg/kg/jam vs mg/kg/hari).</li>
+        <li><strong>Gunakan eliminasi.</strong> Jika dua opsi sangat mirip, cari pembeda kunci: generasi obat, lokasi kerja, atau ada/tidaknya efek sistemik.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= MATERIAL ================= -->
+  <section class="view hidden" id="view-material">
+    <div class="page-head">
+      <span class="eyebrow">Rangkuman materi merged</span>
+      <h1>Inti materi dalam satu halaman.</h1>
+      <p class="lede">Ringkasan padat dari materi gabungan yang dilampirkan, disusun agar mudah diingat kembali sebelum mengerjakan soal. Klik tiap topik untuk membuka.</p>
+    </div>
+    <div class="material-list" id="materialList"></div>
+  </section>
+
+  <!-- ================= BOOKMARK ================= -->
+  <section class="view hidden" id="view-bookmark">
+    <div class="page-head">
+      <span class="eyebrow">Bookmark &amp; catatan</span>
+      <h1>Soal yang mau kutanyakan.</h1>
+      <p class="lede">Simpan soal dari paket mana pun, tambahkan catatan singkat, lalu buka lagi besok saat bertemu teman di kampus. Bookmark tersimpan di browser ini.</p>
+    </div>
+
+    <div class="bookmark-toolbar">
+      <div class="bm-summary">
+        <strong id="bookmarkCountLabel">0 soal disimpan</strong>
+        <span>Klik “Salin untuk chat” untuk mengirim daftar soal ke temanmu.</span>
+      </div>
+      <div class="bm-tools">
+        <button class="btn btn-ghost btn-small" id="copyBookmarksBtn">Salin untuk chat</button>
+        <button class="btn btn-ghost btn-small" id="clearBookmarksBtn">Hapus semua</button>
+      </div>
+    </div>
+
+    <div class="bookmark-list" id="bookmarkList"></div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="view hidden" id="view-quiz">
+    <div class="quiz-top">
+      <div class="quiz-title-wrap">
+        <button class="icon-btn" id="quizExit" title="Keluar" aria-label="Keluar dari kuis">←</button>
+        <div>
+          <strong id="quizTitle">Paket Soal</strong>
+          <span id="quizMeta">Mode latihan</span>
+        </div>
+      </div>
+      <div class="quiz-top-right">
+        <div class="pill" id="quizProgressPill">0 / 0</div>
+        <div class="pill timer" id="quizTimer">00:00</div>
+      </div>
+    </div>
+
+    <div class="quiz-layout">
+      <div class="quiz-main">
+        <div class="progress-track"><span id="quizProgressBar"></span></div>
+
+        <article class="question-card" id="questionCard">
+          <div class="q-meta">
+            <span class="q-number" id="qNumber">Soal 1</span>
+            <span class="topic-chip" id="qTopic">Topik</span>
+            <span class="source-chip" id="qSource">Sumber</span>
+          </div>
+          <div class="q-stem" id="qStem"></div>
+          <div class="q-options" id="qOptions"></div>
+          <div class="feedback hidden" id="qFeedback"></div>
+          <div class="explain hidden" id="qExplain"></div>
+        </article>
+
+        <div class="quiz-footer">
+          <div class="footer-left">
+            <button class="btn btn-ghost btn-small" id="prevBtn">← Sebelumnya</button>
+            <button class="btn btn-ghost btn-small flag-btn" id="flagBtn">⚑ Tandai ragu</button>
+            <button class="btn btn-ghost btn-small bookmark-btn" id="bookmarkBtn">☆ Bookmark</button>
+          </div>
+          <div class="footer-right" id="footerRight"></div>
+        </div>
+      </div>
+
+      <aside class="quiz-aside">
+        <div class="aside-card">
+          <div class="aside-head">
+            <strong>Navigasi soal</strong>
+            <span id="answeredCount">0 terjawab</span>
+          </div>
+          <div class="nav-grid" id="navGrid"></div>
+          <div class="legend">
+            <span><i class="dot current"></i>Sedang dibuka</span>
+            <span><i class="dot answered"></i>Sudah dijawab</span>
+            <span><i class="dot flagged"></i>Ditandai</span>
+          </div>
+          <button class="btn btn-primary btn-block" id="submitBtn">Selesaikan &amp; lihat hasil</button>
+          <button class="btn btn-ghost btn-block btn-small hidden" id="practiceResultBtn">Lihat analisis hasil</button>
+        </div>
+        <div class="aside-note" id="asideNote"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section class="view hidden" id="view-result">
+    <div class="result-hero card">
+      <div class="score-ring" id="scoreRing">
+        <div class="score-inner">
+          <strong id="scoreValue">0%</strong>
+          <span id="scoreLabel">Skor</span>
+        </div>
+      </div>
+      <div class="result-copy">
+        <span class="eyebrow" id="resultEyebrow">Hasil pengerjaan</span>
+        <h1 id="resultTitle">Analisis hasil</h1>
+        <p class="lede" id="resultSummary"></p>
+        <div class="result-badges" id="resultBadges"></div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="retryBtn">Ulangi paket</button>
+          <button class="btn btn-ghost" data-nav="home">Pilih paket lain</button>
+          <button class="btn btn-ghost" data-nav="material">Buka rangkuman materi</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="analysis-grid" id="resultStats"></div>
+
+    <div class="result-columns">
+      <div class="card pad">
+        <div class="card-head">
+          <h2>Kekuatan &amp; area perbaikan</h2>
+          <p>Dihitung dari akurasi per topik pada sesi ini.</p>
+        </div>
+        <div class="topic-bars" id="topicBars"></div>
+        <div class="insight-box" id="insightBox"></div>
+      </div>
+      <div class="card pad">
+        <div class="card-head">
+          <h2>Cara belajar berikutnya</h2>
+        </div>
+        <ul class="next-steps" id="nextSteps"></ul>
+      </div>
+    </div>
+
+    <div class="card pad">
+      <div class="card-head row">
+        <div>
+          <h2>Pembahasan lengkap</h2>
+          <p>Buka tiap soal untuk melihat jawabanmu, kunci, dan alasan tiap opsi.</p>
+        </div>
+        <div class="filter-chips" id="reviewFilter">
+          <button class="chip is-active" data-rfilter="all">Semua</button>
+          <button class="chip" data-rfilter="wrong">Salah</button>
+          <button class="chip" data-rfilter="blank">Kosong</button>
+          <button class="chip" data-rfilter="flagged">Ditandai</button>
+        </div>
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal-backdrop hidden" id="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">Konfirmasi</h3>
+    <p id="modalBody"></p>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="sitefoot">
+  <span>Bank Soal FaruFarter · dibuat untuk belajar, bukan menggantikan kuliah.</span>
+  <span>250 soal asli 2021–2025 + 100 soal tambahan.</span>
+</footer>
+
+<script src="data/2021.js"></script>
+<script src="data/2022.js"></script>
+<script src="data/2023.js"></script>
+<script src="data/2024.js"></script>
+<script src="data/2025.js"></script>
+<script src="data/2026-1.js"></script>
+<script src="data/2026-2.js"></script>
+<script src="data/2026-3.js"></script>
+<script src="data/2026-4.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
